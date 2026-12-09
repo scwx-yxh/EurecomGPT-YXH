@@ -34,3 +34,24 @@ def test_build_rag_prompt():
     assert "doc one" in prompt and "doc two" in prompt
     assert "User: what is love" in prompt
     assert prompt.rstrip().endswith("Assistant:")
+
+
+def test_rank_topk_breaks_ties_by_doc_id():
+    rows = [("king", 9, 1.0), ("king", 2, 0.5), ("crown", 2, 0.5)]
+    assert rag.rank_topk(rows) == [2, 9]
+
+
+def test_rank_topk_handles_empty_and_nonpositive_k():
+    assert rag.rank_topk([]) == []
+    assert rag.rank_topk(ROWS, k=0) == []
+    assert rag.rank_topk(ROWS, k=-1) == []
+    assert rag.rank_topk(ROWS, k=10) == [1, 2, 3]
+
+
+def test_build_rag_prompt_preserves_text_and_format():
+    assert rag.build_rag_prompt(" king? ", ["doc one", "doc two"]) == (
+        "Context:\ndoc one\n\ndoc two\n\nUser:  king? \nAssistant:"
+    )
+    assert rag.build_rag_prompt("hello", []) == (
+        "Context:\n\n\nUser: hello\nAssistant:"
+    )

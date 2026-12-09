@@ -1,0 +1,27 @@
+{
+  "phase": "4",
+  "chat_url": "https://chat-sahdussphq-uc.a.run.app",
+  "ui_url": "https://storage.googleapis.com/eurecomgpt-511407-eurecomgpt/index.html",
+  "before": {
+    "session_id": "grade-0fc163",
+    "chat_replies": 3,
+    "instance": "bbec3493",
+    "store": "memory",
+    "history_status": 200,
+    "message_count": 6
+  },
+  "sample": {
+    "question": "love and death",
+    "reply": "\nHad you woes serves and lysing and myself.\n\nRIVERS:\nAnd we make thus ourselful ",
+    "retrieved": [
+      45,
+      26,
+      33
+    ]
+  },
+  "after": {
+    "instance": "0d083366",
+    "history_status": 404,
+    "message_count": 0
+  }
+}

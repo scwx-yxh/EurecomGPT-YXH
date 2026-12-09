@@ -69,8 +69,12 @@ def rank_topk(tfidf_rows: list[tuple[str, int, float]], k: int = 3) -> list[int]
     Example: rows ``("king", 12, 4.1), ("king", 7, 2.9), ("crown", 12, 3.3)`` with ``k=2``
     -> scores {12: 7.4, 7: 2.9} -> ``[12, 7]``.
     """
-    # TODO: sum tfidf per doc_id, sort by score descending (ties by doc_id), return top-k ids.
-    raise NotImplementedError("Phase 4: implement rank_topk()")
+    if k <= 0:
+        return []
+    scores = {}
+    for term, doc_id, tfidf in tfidf_rows:
+        scores[doc_id] = scores.get(doc_id, 0.0) + tfidf
+    return sorted(scores, key=lambda doc_id: (-scores[doc_id], doc_id))[:k]
 
 
 def build_rag_prompt(query: str, context_texts: list[str]) -> str:
@@ -97,6 +101,5 @@ def build_rag_prompt(query: str, context_texts: list[str]) -> str:
     — the texts joined by a blank line under a ``Context:`` header, then the query on a
     ``User:`` line, then a bare ``Assistant:`` line that the model continues from.
     """
-    # TODO: join context_texts with blank lines under a "Context:" header, then add
-    #       "User: <query>" and a final "Assistant:" line.
-    raise NotImplementedError("Phase 4: implement build_rag_prompt()")
+    context = "\n\n".join(context_texts)
+    return f"Context:\n{context}\n\nUser: {query}\nAssistant:"
